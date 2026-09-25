@@ -1,0 +1,286 @@
+:root {
+  --bg: #f3ecdf;
+  --ink: #241c14;
+  --muted: #6d6256;
+  --surface: #fffaf3;
+  --line: #e4d8c6;
+  --folga: #0e6b52;
+  --folga-ink: #f4fff9;
+  --today: #c4552a;
+  --shadow: 0 16px 40px rgba(56, 36, 16, 0.08);
+  --serif: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+  --sans: "Segoe UI", system-ui, sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background:
+    radial-gradient(circle at top, rgba(255, 255, 255, 0.7), transparent 42%),
+    var(--bg);
+  color: var(--ink);
+  font-family: var(--sans);
+}
+
+main {
+  width: min(720px, calc(100% - 2rem));
+  margin: 0 auto;
+  padding: 2.5rem 0 3rem;
+}
+
+.hero h1 {
+  margin: 0.2rem 0 0.6rem;
+  font-family: var(--serif);
+  font-size: clamp(2.2rem, 6vw, 3.4rem);
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  line-height: 0.95;
+}
+
+.eyebrow,
+.kicker {
+  margin: 0;
+  color: var(--folga);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.lede {
+  max-width: 38rem;
+  margin: 0;
+  color: var(--muted);
+  font-size: 1.05rem;
+  line-height: 1.5;
+}
+
+.week-card,
+.calendar,
+.upcoming {
+  margin-top: 1.25rem;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 1.25rem;
+  box-shadow: var(--shadow);
+}
+
+.week-card {
+  padding: 1.15rem 1.25rem 1.25rem;
+}
+
+.week-card h2 {
+  margin: 0.25rem 0 0.15rem;
+  font-family: var(--serif);
+  font-size: 1.8rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+.week-card p {
+  margin: 0;
+}
+
+.week-dates {
+  color: var(--muted);
+}
+
+.calendar {
+  padding: 1rem 1rem 1.1rem;
+}
+
+.calendar-nav {
+  display: grid;
+  grid-template-columns: 2.75rem 1fr 2.75rem;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.calendar-nav h2 {
+  margin: 0;
+  text-align: center;
+  font-family: var(--serif);
+  font-size: 1.55rem;
+  font-weight: 600;
+}
+
+.calendar-nav button {
+  width: 2.75rem;
+  height: 2.75rem;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: #fff;
+  color: var(--ink);
+  font-size: 1.6rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.calendar-nav button:hover,
+.calendar-nav button:focus-visible {
+  border-color: var(--folga);
+  outline: 2px solid transparent;
+  box-shadow: 0 0 0 3px rgba(14, 107, 82, 0.18);
+}
+
+.weekday-row,
+.grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+}
+
+.weekday-row {
+  margin-top: 0.85rem;
+  color: var(--muted);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-align: center;
+  text-transform: uppercase;
+}
+
+.grid {
+  margin-top: 0.4rem;
+  gap: 0.35rem;
+}
+
+.day {
+  min-height: 4.4rem;
+  padding: 0.4rem 0.2rem 0.45rem;
+  border: 1px solid transparent;
+  border-radius: 0.85rem;
+  background: transparent;
+  color: var(--ink);
+  text-align: center;
+}
+
+.day.outside {
+  color: #b3a89a;
+}
+
+.day .num {
+  display: block;
+  font-size: 1rem;
+  font-weight: 650;
+}
+
+.day .tag {
+  display: block;
+  margin-top: 0.2rem;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.day.off {
+  background: var(--folga);
+  color: var(--folga-ink);
+}
+
+.day.off.outside {
+  background: #d7ebe3;
+  color: #3d6b5c;
+}
+
+.day.today {
+  box-shadow: inset 0 0 0 2px var(--today);
+}
+
+.day.today.off {
+  box-shadow: inset 0 0 0 2px #f6c7b6;
+}
+
+.legend {
+  display: flex;
+  gap: 1rem;
+  margin: 0.9rem 0 0;
+  padding: 0;
+  list-style: none;
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
+.legend li {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.swatch {
+  width: 0.85rem;
+  height: 0.85rem;
+  border-radius: 999px;
+}
+
+.swatch.off {
+  background: var(--folga);
+}
+
+.swatch.today {
+  box-shadow: inset 0 0 0 2px var(--today);
+}
+
+.upcoming {
+  padding: 1.1rem 1.25rem 1.25rem;
+}
+
+.upcoming h2 {
+  margin: 0 0 0.6rem;
+  font-family: var(--serif);
+  font-size: 1.45rem;
+}
+
+.upcoming ol {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.upcoming li {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.7rem 0;
+  border-top: 1px solid var(--line);
+}
+
+.upcoming li:first-child {
+  border-top: 0;
+}
+
+.upcoming .when {
+  font-weight: 650;
+}
+
+.upcoming .note {
+  color: var(--folga);
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+
+@media (max-width: 640px) {
+  main {
+    width: min(100% - 1.25rem, 720px);
+    padding-top: 1.5rem;
+  }
+
+  .day {
+    min-height: 3.3rem;
+    padding-top: 0.45rem;
+  }
+
+  .day .tag {
+    display: none;
+  }
+
+  .upcoming li {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 0.15rem;
+  }
+}

@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Folgas do Denilson</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main>
+      <header class="hero">
+        <p class="eyebrow">Escala semanal</p>
+        <h1>Folgas do Denilson</h1>
+        <p class="lede">
+          Dois dias de folga por semana. O par avança um dia da semana a cada
+          semana.
+        </p>
+      </header>
+
+      <section class="week-card" id="week-card" aria-live="polite"></section>
+
+      <section class="calendar" aria-labelledby="month-label">
+        <div class="calendar-nav">
+          <button type="button" id="prev-month" aria-label="Mês anterior">
+            <span aria-hidden="true">‹</span>
+          </button>
+          <h2 id="month-label"></h2>
+          <button type="button" id="next-month" aria-label="Próximo mês">
+            <span aria-hidden="true">›</span>
+          </button>
+        </div>
+        <div class="weekday-row" aria-hidden="true">
+          <span>dom</span>
+          <span>seg</span>
+          <span>ter</span>
+          <span>qua</span>
+          <span>qui</span>
+          <span>sex</span>
+          <span>sáb</span>
+        </div>
+        <div class="grid" id="grid" role="grid"></div>
+        <ul class="legend">
+          <li><span class="swatch off"></span> Folga</li>
+          <li><span class="swatch today"></span> Hoje</li>
+        </ul>
+      </section>
+
+      <section class="upcoming" aria-labelledby="upcoming-title">
+        <h2 id="upcoming-title">Próximas folgas</h2>
+        <ol id="upcoming"></ol>
+      </section>
+    </main>
+    <script src="app.js"></script>
+  </body>
+</html>
