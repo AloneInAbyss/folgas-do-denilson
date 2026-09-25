@@ -43,30 +43,23 @@ function daysBetween(start, end) {
   return Math.round((utcEnd - utcStart) / 86400000);
 }
 
-function weekShift(date) {
-  const weekStartDelta = daysBetween(ANCHOR, date) - date.getDay();
-  const weeks = Math.floor(weekStartDelta / 7);
-  return ((weeks % 7) + 7) % 7;
+function addDays(date, days) {
+  return dateOnly(date.getFullYear(), date.getMonth(), date.getDate() + days);
+}
+
+function cycleOffset(date) {
+  const delta = daysBetween(ANCHOR, date);
+  return ((delta % 8) + 8) % 8;
 }
 
 function isDayOff(date) {
-  const shift = weekShift(date);
-  const weekday = date.getDay();
-  return weekday === shift || weekday === (shift + 1) % 7;
+  const offset = cycleOffset(date);
+  return offset === 0 || offset === 1;
 }
 
-function sundayOnOrBefore(date) {
-  return dateOnly(date.getFullYear(), date.getMonth(), date.getDate() - date.getDay());
-}
-
-function offDaysInWeek(date) {
-  const start = sundayOnOrBefore(date);
-  const days = [];
-  for (let i = 0; i < 7; i += 1) {
-    const current = dateOnly(start.getFullYear(), start.getMonth(), start.getDate() + i);
-    if (isDayOff(current)) days.push(current);
-  }
-  return days;
+function offPairFor(date) {
+  const start = addDays(date, -cycleOffset(date));
+  return [start, addDays(start, 1)];
 }
 
 function formatLong(date) {
@@ -111,7 +104,7 @@ const view = {
 };
 
 function renderWeekCard(today) {
-  const [first, second] = offDaysInWeek(today);
+  const [first, second] = offPairFor(today);
   const card = document.getElementById("week-card");
   card.innerHTML = `
     <p class="kicker">Esta semana</p>
@@ -214,7 +207,7 @@ if (typeof document !== "undefined") init();
 if (typeof module !== "undefined" && module.exports) {
   module.exports = {
     isDayOff,
-    offDaysInWeek,
+    offPairFor,
     upcomingDaysOff,
     dateOnly,
   };
