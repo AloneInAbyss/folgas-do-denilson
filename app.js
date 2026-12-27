@@ -1,5 +1,8 @@
 const ANCHOR = new Date(2026, 9, 18);
 
+// Períodos de férias: primeiro dia e duração em dias corridos.
+const VACATIONS = [{ start: new Date(2026, 11, 21), days: 30 }];
+
 const MONTHS = [
   "janeiro",
   "fevereiro",
@@ -52,7 +55,15 @@ function cycleOffset(date) {
   return ((delta % 8) + 8) % 8;
 }
 
+function vacationFor(date) {
+  return VACATIONS.find(({ start, days }) => {
+    const delta = daysBetween(start, date);
+    return delta >= 0 && delta < days;
+  });
+}
+
 function isDayOff(date) {
+  if (vacationFor(date)) return false;
   const offset = cycleOffset(date);
   return offset === 0 || offset === 1;
 }
@@ -104,8 +115,19 @@ const view = {
 };
 
 function renderWeekCard(today) {
-  const [first, second] = offPairFor(today);
   const card = document.getElementById("week-card");
+  const vacation = vacationFor(today);
+  if (vacation) {
+    const last = addDays(vacation.start, vacation.days - 1);
+    card.innerHTML = `
+    <p class="kicker">Agora</p>
+    <h2>Denilson está de férias</h2>
+    <p class="week-dates">De ${formatDayMonth(vacation.start)} a ${formatDayMonth(last)}. Volta em ${formatDayMonth(addDays(last, 1))}.</p>
+  `;
+    return;
+  }
+
+  const [first, second] = offPairFor(today);
   card.innerHTML = `
     <p class="kicker">Esta semana</p>
     <h2>${capitalize(WEEKDAYS[first.getDay()])} e ${WEEKDAYS[second.getDay()]}</h2>
@@ -124,15 +146,17 @@ function renderCalendar(today) {
     cell.className = "day";
     cell.setAttribute("role", "gridcell");
     const off = isDayOff(date);
+    const vacation = Boolean(vacationFor(date));
     const outside = date.getMonth() !== view.month;
     const isToday = sameDay(date, today);
     if (off) cell.classList.add("off");
+    if (vacation) cell.classList.add("vacation");
     if (outside) cell.classList.add("outside");
     if (isToday) cell.classList.add("today");
 
     const label = [
       formatLong(date),
-      off ? "folga" : "dia de trabalho",
+      vacation ? "férias" : off ? "folga" : "dia de trabalho",
       isToday ? "hoje" : "",
     ]
       .filter(Boolean)
@@ -145,10 +169,10 @@ function renderCalendar(today) {
     number.textContent = String(date.getDate());
     cell.append(number);
 
-    if (off && !outside) {
+    if ((off || vacation) && !outside) {
       const tag = document.createElement("span");
       tag.className = "tag";
-      tag.textContent = "Folga";
+      tag.textContent = vacation ? "Férias" : "Folga";
       cell.append(tag);
     }
 
@@ -207,6 +231,7 @@ if (typeof document !== "undefined") init();
 if (typeof module !== "undefined" && module.exports) {
   module.exports = {
     isDayOff,
+    vacationFor,
     offPairFor,
     upcomingDaysOff,
     dateOnly,

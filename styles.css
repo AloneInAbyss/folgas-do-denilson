@@ -7,6 +7,8 @@
   --folga: #0e6b52;
   --folga-ink: #f4fff9;
   --today: #c4552a;
+  --ferias: #f3cf73;
+  --ferias-ink: #3f2d05;
   --shadow: 0 16px 40px rgba(56, 36, 16, 0.08);
   --serif: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
   --sans: "Segoe UI", system-ui, sans-serif;
@@ -187,6 +189,16 @@ main {
   color: #3d6b5c;
 }
 
+.day.vacation {
+  background: var(--ferias);
+  color: var(--ferias-ink);
+}
+
+.day.vacation.outside {
+  background: #faebc4;
+  color: #75602c;
+}
+
 .day.today {
   box-shadow: inset 0 0 0 2px var(--today);
 }
@@ -219,6 +231,10 @@ main {
 
 .swatch.off {
   background: var(--folga);
+}
+
+.swatch.vacation {
+  background: var(--ferias);
 }
 
 .swatch.today {
