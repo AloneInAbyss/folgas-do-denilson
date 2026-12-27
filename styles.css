@@ -121,6 +121,49 @@ main {
   margin: 0;
 }
 
+/* Aviso de férias no estilo de placa de perigo, igual nos dois temas. */
+.week-card.alert {
+  --stripes: repeating-linear-gradient(
+    -45deg,
+    #1a1a1a 0 0.8rem,
+    #ffc91f 0.8rem 1.6rem
+  );
+  display: grid;
+  grid-template-columns: auto 1fr;
+  column-gap: 1rem;
+  align-items: center;
+  padding: 2.1rem 1.25rem;
+  overflow: hidden;
+  border: 2px solid #1a1a1a;
+  background:
+    var(--stripes) top / 100% 0.9rem no-repeat,
+    var(--stripes) bottom / 100% 0.9rem no-repeat,
+    #ffc91f;
+  color: #1a1a1a;
+}
+
+.week-card.alert > * {
+  grid-column: 2;
+}
+
+.week-card.alert .alert-icon {
+  grid-column: 1;
+  grid-row: 1 / span 3;
+  width: 3.6rem;
+}
+
+.week-card.alert h2 {
+  font-family: var(--sans);
+  font-size: 1.45rem;
+  font-weight: 800;
+  line-height: 1.15;
+}
+
+.week-card.alert .kicker,
+.week-card.alert .week-dates {
+  color: inherit;
+}
+
 .week-dates {
   color: var(--muted);
 }

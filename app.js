@@ -132,10 +132,16 @@ const view = {
 function renderWeekCard(today) {
   const card = document.getElementById("week-card");
   const vacation = vacationFor(today);
+  card.classList.toggle("alert", Boolean(vacation));
   if (vacation) {
     const last = addDays(vacation.start, vacation.days - 1);
     card.innerHTML = `
-    <p class="kicker">Agora</p>
+    <svg class="alert-icon" viewBox="0 0 48 44" aria-hidden="true">
+      <path d="M24 4 45 40H3Z" fill="currentColor" stroke="currentColor" stroke-width="5" stroke-linejoin="round" />
+      <path d="M24 16v12" stroke="#ffc91f" stroke-width="5" stroke-linecap="round" />
+      <circle cx="24" cy="35.5" r="2.8" fill="#ffc91f" />
+    </svg>
+    <p class="kicker">Atenção</p>
     <h2>Denilson está de férias</h2>
     <p class="week-dates">De ${formatDayMonth(vacation.start)} a ${formatDayMonth(last)}. Volta em ${formatDayMonth(addDays(last, 1))}.</p>
   `;
