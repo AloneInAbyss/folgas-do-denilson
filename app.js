@@ -1,7 +1,14 @@
 const ANCHOR = new Date(2026, 9, 18);
 
-// Períodos de férias: primeiro dia e duração em dias corridos.
-const VACATIONS = [{ start: new Date(2026, 11, 21), days: 30 }];
+// Períodos de férias: primeiro dia, duração em dias corridos e a primeira
+// folga depois da volta, a partir da qual o ciclo recomeça.
+const VACATIONS = [
+  {
+    start: new Date(2026, 11, 21),
+    days: 30,
+    firstDayOff: new Date(2027, 0, 26),
+  },
+];
 
 const MONTHS = [
   "janeiro",
@@ -50,8 +57,15 @@ function addDays(date, days) {
   return dateOnly(date.getFullYear(), date.getMonth(), date.getDate() + days);
 }
 
+function anchorFor(date) {
+  const past = VACATIONS.filter(
+    ({ start, days }) => daysBetween(start, date) >= days,
+  );
+  return past.length ? past[past.length - 1].firstDayOff : ANCHOR;
+}
+
 function cycleOffset(date) {
-  const delta = daysBetween(ANCHOR, date);
+  const delta = daysBetween(anchorFor(date), date);
   return ((delta % 8) + 8) % 8;
 }
 
@@ -68,9 +82,10 @@ function isDayOff(date) {
   return offset === 0 || offset === 1;
 }
 
-function offPairFor(date) {
-  const start = addDays(date, -cycleOffset(date));
-  return [start, addDays(start, 1)];
+// Folgas da semana do calendário (domingo a sábado) em que a data cai.
+function weekDaysOff(date) {
+  const sunday = addDays(date, -date.getDay());
+  return [0, 1, 2, 3, 4, 5, 6].map((i) => addDays(sunday, i)).filter(isDayOff);
 }
 
 function formatLong(date) {
@@ -117,21 +132,33 @@ const view = {
 function renderWeekCard(today) {
   const card = document.getElementById("week-card");
   const vacation = vacationFor(today);
+  card.classList.toggle("alert", Boolean(vacation));
   if (vacation) {
     const last = addDays(vacation.start, vacation.days - 1);
     card.innerHTML = `
-    <p class="kicker">Agora</p>
+    <svg class="alert-icon" viewBox="0 0 48 44" aria-hidden="true">
+      <path d="M24 4 45 40H3Z" fill="currentColor" stroke="currentColor" stroke-width="5" stroke-linejoin="round" />
+      <path d="M24 16v12" stroke="#ffc91f" stroke-width="5" stroke-linecap="round" />
+      <circle cx="24" cy="35.5" r="2.8" fill="#ffc91f" />
+    </svg>
+    <p class="kicker">Atenção</p>
     <h2>Denilson está de férias</h2>
     <p class="week-dates">De ${formatDayMonth(vacation.start)} a ${formatDayMonth(last)}. Volta em ${formatDayMonth(addDays(last, 1))}.</p>
   `;
     return;
   }
 
-  const [first, second] = offPairFor(today);
+  const days = weekDaysOff(today);
+  const title = days.length
+    ? capitalize(days.map((day) => WEEKDAYS[day.getDay()]).join(" e "))
+    : "Sem folga";
+  const dates = days.length
+    ? days.map(formatDayMonth).join(" e ")
+    : `Próxima folga: ${formatLong(upcomingDaysOff(today, 1)[0])}`;
   card.innerHTML = `
     <p class="kicker">Esta semana</p>
-    <h2>${capitalize(WEEKDAYS[first.getDay()])} e ${WEEKDAYS[second.getDay()]}</h2>
-    <p class="week-dates">${formatDayMonth(first)} e ${formatDayMonth(second)}</p>
+    <h2>${title}</h2>
+    <p class="week-dates">${dates}</p>
   `;
 }
 
@@ -232,7 +259,7 @@ if (typeof module !== "undefined" && module.exports) {
   module.exports = {
     isDayOff,
     vacationFor,
-    offPairFor,
+    weekDaysOff,
     upcomingDaysOff,
     dateOnly,
   };
