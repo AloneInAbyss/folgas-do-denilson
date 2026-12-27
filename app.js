@@ -1,7 +1,14 @@
 const ANCHOR = new Date(2026, 9, 18);
 
-// Períodos de férias: primeiro dia e duração em dias corridos.
-const VACATIONS = [{ start: new Date(2026, 11, 21), days: 30 }];
+// Períodos de férias: primeiro dia, duração em dias corridos e a primeira
+// folga depois da volta, a partir da qual o ciclo recomeça.
+const VACATIONS = [
+  {
+    start: new Date(2026, 11, 21),
+    days: 30,
+    firstDayOff: new Date(2027, 0, 26),
+  },
+];
 
 const MONTHS = [
   "janeiro",
@@ -50,8 +57,15 @@ function addDays(date, days) {
   return dateOnly(date.getFullYear(), date.getMonth(), date.getDate() + days);
 }
 
+function anchorFor(date) {
+  const past = VACATIONS.filter(
+    ({ start, days }) => daysBetween(start, date) >= days,
+  );
+  return past.length ? past[past.length - 1].firstDayOff : ANCHOR;
+}
+
 function cycleOffset(date) {
-  const delta = daysBetween(ANCHOR, date);
+  const delta = daysBetween(anchorFor(date), date);
   return ((delta % 8) + 8) % 8;
 }
 
@@ -68,9 +82,10 @@ function isDayOff(date) {
   return offset === 0 || offset === 1;
 }
 
-function offPairFor(date) {
-  const start = addDays(date, -cycleOffset(date));
-  return [start, addDays(start, 1)];
+// Folgas da semana do calendário (domingo a sábado) em que a data cai.
+function weekDaysOff(date) {
+  const sunday = addDays(date, -date.getDay());
+  return [0, 1, 2, 3, 4, 5, 6].map((i) => addDays(sunday, i)).filter(isDayOff);
 }
 
 function formatLong(date) {
@@ -127,11 +142,17 @@ function renderWeekCard(today) {
     return;
   }
 
-  const [first, second] = offPairFor(today);
+  const days = weekDaysOff(today);
+  const title = days.length
+    ? capitalize(days.map((day) => WEEKDAYS[day.getDay()]).join(" e "))
+    : "Sem folga";
+  const dates = days.length
+    ? days.map(formatDayMonth).join(" e ")
+    : `Próxima folga: ${formatLong(upcomingDaysOff(today, 1)[0])}`;
   card.innerHTML = `
     <p class="kicker">Esta semana</p>
-    <h2>${capitalize(WEEKDAYS[first.getDay()])} e ${WEEKDAYS[second.getDay()]}</h2>
-    <p class="week-dates">${formatDayMonth(first)} e ${formatDayMonth(second)}</p>
+    <h2>${title}</h2>
+    <p class="week-dates">${dates}</p>
   `;
 }
 
@@ -232,7 +253,7 @@ if (typeof module !== "undefined" && module.exports) {
   module.exports = {
     isDayOff,
     vacationFor,
-    offPairFor,
+    weekDaysOff,
     upcomingDaysOff,
     dateOnly,
   };

@@ -1,4 +1,5 @@
 :root {
+  color-scheme: light dark;
   --bg: #f3ecdf;
   --ink: #241c14;
   --muted: #6d6256;
@@ -9,9 +10,42 @@
   --today: #c4552a;
   --ferias: #f3cf73;
   --ferias-ink: #3f2d05;
+  --accent: #0e6b52;
+  --glow: rgba(255, 255, 255, 0.7);
+  --button: #fff;
+  --outside: #b3a89a;
+  --folga-outside: #d7ebe3;
+  --folga-outside-ink: #3d6b5c;
+  --ferias-outside: #faebc4;
+  --ferias-outside-ink: #75602c;
+  --today-off: #f6c7b6;
+  --today-vacation: #b5431b;
   --shadow: 0 16px 40px rgba(56, 36, 16, 0.08);
   --serif: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
   --sans: "Segoe UI", system-ui, sans-serif;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #191613;
+    --ink: #f3ebdf;
+    --muted: #b5a898;
+    --surface: #24201b;
+    --line: #3b342c;
+    --folga: #1b7d61;
+    --today: #f08a5d;
+    --shadow: 0 16px 40px rgba(0, 0, 0, 0.3);
+    --ferias: #dcb255;
+    --ferias-ink: #2b1e02;
+    --accent: #6fd0b0;
+    --glow: rgba(255, 240, 215, 0.05);
+    --button: #2f2a24;
+    --outside: #7b7063;
+    --folga-outside: #1d3a31;
+    --folga-outside-ink: #8fb9aa;
+    --ferias-outside: #44381d;
+    --ferias-outside-ink: #cbb27a;
+  }
 }
 
 * {
@@ -22,7 +56,7 @@ body {
   margin: 0;
   min-height: 100vh;
   background:
-    radial-gradient(circle at top, rgba(255, 255, 255, 0.7), transparent 42%),
+    radial-gradient(circle at top, var(--glow), transparent 42%),
     var(--bg);
   color: var(--ink);
   font-family: var(--sans);
@@ -46,7 +80,7 @@ main {
 .eyebrow,
 .kicker {
   margin: 0;
-  color: var(--folga);
+  color: var(--accent);
   font-size: 0.78rem;
   font-weight: 700;
   letter-spacing: 0.14em;
@@ -115,7 +149,7 @@ main {
   height: 2.75rem;
   border: 1px solid var(--line);
   border-radius: 999px;
-  background: #fff;
+  background: var(--button);
   color: var(--ink);
   font-size: 1.6rem;
   line-height: 1;
@@ -124,7 +158,7 @@ main {
 
 .calendar-nav button:hover,
 .calendar-nav button:focus-visible {
-  border-color: var(--folga);
+  border-color: var(--accent);
   outline: 2px solid transparent;
   box-shadow: 0 0 0 3px rgba(14, 107, 82, 0.18);
 }
@@ -161,7 +195,7 @@ main {
 }
 
 .day.outside {
-  color: #b3a89a;
+  color: var(--outside);
 }
 
 .day .num {
@@ -185,8 +219,8 @@ main {
 }
 
 .day.off.outside {
-  background: #d7ebe3;
-  color: #3d6b5c;
+  background: var(--folga-outside);
+  color: var(--folga-outside-ink);
 }
 
 .day.vacation {
@@ -195,16 +229,20 @@ main {
 }
 
 .day.vacation.outside {
-  background: #faebc4;
-  color: #75602c;
+  background: var(--ferias-outside);
+  color: var(--ferias-outside-ink);
 }
 
 .day.today {
   box-shadow: inset 0 0 0 2px var(--today);
 }
 
+.day.today.vacation {
+  box-shadow: inset 0 0 0 2px var(--today-vacation);
+}
+
 .day.today.off {
-  box-shadow: inset 0 0 0 2px #f6c7b6;
+  box-shadow: inset 0 0 0 2px var(--today-off);
 }
 
 .legend {
@@ -274,7 +312,7 @@ main {
 }
 
 .upcoming .note {
-  color: var(--folga);
+  color: var(--accent);
   font-size: 0.85rem;
   font-weight: 700;
 }
